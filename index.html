@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Duolingo Language Challenge · ¿Qué idioma aprenderemos ahora?</title>
+<meta name="description" content="Sorteo en directo del próximo idioma que estudiar en Duolingo: alemán, chino mandarín, japonés, coreano, ruso, catalán o esperanto.">
+<meta property="og:title" content="Duolingo Language Challenge">
+<meta property="og:description" content="Sorteo en directo del próximo idioma que estudiar en Duolingo.">
+<meta property="og:type" content="website">
+<!-- Rutas relativas con ./ : funcionan igual en la raíz del dominio,
+     en un subdirectorio de GitHub Pages y abriendo el archivo local. -->
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<!-- ============ Fondo ambiental (decorativo) ============ -->
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop__sky"></div>
+  <div class="backdrop__aurora backdrop__aurora--gold"></div>
+  <div class="backdrop__aurora backdrop__aurora--violet"></div>
+  <div class="backdrop__aurora backdrop__aurora--cyan"></div>
+
+  <svg class="backdrop__globe" viewBox="-130 -130 260 260" focusable="false">
+    <g class="globe">
+      <circle class="globe__edge" r="100"></circle>
+      <ellipse class="globe__line" rx="34" ry="100"></ellipse>
+      <ellipse class="globe__line" rx="68" ry="100"></ellipse>
+      <line class="globe__line" x1="-100" y1="0" x2="100" y2="0"></line>
+      <line class="globe__line" x1="-91.6" y1="-40" x2="91.6" y2="-40"></line>
+      <line class="globe__line" x1="-91.6" y1="40" x2="91.6" y2="40"></line>
+      <line class="globe__line" x1="-71.4" y1="-70" x2="71.4" y2="-70"></line>
+      <line class="globe__line" x1="-71.4" y1="70" x2="71.4" y2="70"></line>
+    </g>
+    <g class="orbits">
+      <ellipse class="orbit orbit--a" rx="122" ry="46"></ellipse>
+      <ellipse class="orbit orbit--b" rx="122" ry="46"></ellipse>
+    </g>
+  </svg>
+
+  <div class="backdrop__beam backdrop__beam--left"></div>
+  <div class="backdrop__beam backdrop__beam--right"></div>
+  <div class="backdrop__vignette"></div>
+</div>
+
+<!-- Capa de oscurecimiento para la pausa dramática -->
+<div class="dimmer" id="dimmer" aria-hidden="true"></div>
+
+<!-- ============ Barra superior ============ -->
+<header class="topbar">
+  <p class="brand">
+    <span class="brand__star" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2l2.7 6.3L21.5 9l-5 4.6 1.4 6.9L12 17l-5.9 3.5 1.4-6.9-5-4.6 6.8-.7z"/></svg>
+    </span>
+    <span class="brand__text">International Language Selection Show</span>
+  </p>
+
+  <div class="topbar__tools">
+    <button type="button" id="btn-sound" class="chip" aria-pressed="true">
+      <span class="chip__icon" aria-hidden="true">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7" fill="none" stroke-width="1.8"/><path d="M19 6a8.5 8.5 0 010 12" fill="none" stroke-width="1.8"/></svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4 5m0-5l-4 5" fill="none" stroke-width="1.9"/></svg>
+      </span>
+      <span class="chip__label" id="sound-label">Sonido activado</span>
+    </button>
+
+    <button type="button" id="btn-fullscreen" class="chip">
+      <span class="chip__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke-width="1.9"/></svg>
+      </span>
+      <span class="chip__label" id="fullscreen-label">Pantalla completa</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ Escenario ============ -->
+<main class="stage" id="stage">
+
+  <!-- ---------- INTRO ---------- -->
+  <section class="screen screen--intro is-active" id="screen-intro" aria-label="Pantalla de inicio">
+    <div class="intro__head">
+      <h1 class="title">¿Qué idioma aprenderemos ahora?</h1>
+      <p class="subtitle">Duolingo Language Challenge</p>
+      <p class="tagline"><span>7 idiomas</span><i aria-hidden="true"></i><span>Una elección</span></p>
+    </div>
+
+    <div class="cta-wrap">
+      <span class="cta-halo" aria-hidden="true"></span>
+      <button type="button" class="cta" id="btn-start">Comenzar el sorteo</button>
+    </div>
+
+    <section class="candidates" aria-labelledby="candidates-title">
+      <h2 class="section-title" id="candidates-title"><span>Los candidatos</span></h2>
+      <div class="candidates__grid" id="candidates-grid"></div>
+    </section>
+  </section>
+
+  <!-- ---------- SORTEO ---------- -->
+  <section class="screen screen--draw" id="screen-draw" aria-label="Sorteo en curso">
+    <p class="draw__status" id="draw-status" role="status" aria-live="polite"></p>
+
+    <div class="carousel" id="carousel">
+      <div class="carousel__track" id="carousel-track"></div>
+      <div class="carousel__frame" aria-hidden="true">
+        <span class="carousel__beam"></span>
+        <span class="carousel__pointer carousel__pointer--top"></span>
+        <span class="carousel__pointer carousel__pointer--bottom"></span>
+      </div>
+    </div>
+
+    <p class="draw__hint" aria-hidden="true">Selección aleatoria · 1 de 7 · 14,29 % cada idioma</p>
+  </section>
+
+  <!-- ---------- RESULTADO ---------- -->
+  <section class="screen screen--result" id="screen-result" aria-label="Resultado del sorteo">
+    <p class="reveal-lead">El próximo idioma es…</p>
+
+    <article class="winner" id="winner">
+      <div class="winner__flagbox">
+        <div class="winner__glow" aria-hidden="true"></div>
+        <div class="flag flag--wave winner__flag" id="winner-flag"></div>
+      </div>
+      <h2 class="winner__name" id="winner-name"></h2>
+      <p class="winner__native" id="winner-native"></p>
+      <p class="winner__victory" id="winner-victory"></p>
+    </article>
+
+    <div class="outro" id="outro">
+      <p class="outro__lead">Tu próxima aventura lingüística comienza aquí.</p>
+      <p class="outro__sub">¡Hora de empezar la primera lección!</p>
+      <div class="outro__actions">
+        <button type="button" class="cta cta--small" id="btn-again">Repetir sorteo</button>
+        <button type="button" class="cta cta--small cta--ghost" id="btn-restart">Empezar de nuevo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Historial ============ -->
+<footer class="history" id="history">
+  <details class="history__box" id="history-box">
+    <summary class="history__summary">
+      <span class="history__title">Historial de sorteos</span>
+      <span class="history__count" id="history-count">0</span>
+    </summary>
+    <div class="history__body">
+      <ol class="history__list" id="history-list"></ol>
+      <p class="history__empty" id="history-empty">Todavía no se ha sorteado ningún idioma en esta sesión.</p>
+      <button type="button" class="linkbtn" id="btn-clear-history">Borrar historial</button>
+    </div>
+  </details>
+</footer>
+
+<!-- ============ Capas superpuestas ============ -->
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+<div class="countdown" id="countdown" aria-hidden="true"></div>
+<p class="sr-only" role="status" aria-live="assertive" id="announcer"></p>
+
+<script src="./script.js"></script>
+</body>
+</html>

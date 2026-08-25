@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Duolingo Language Challenge · ¿Qué idioma aprenderemos ahora?</title>
+<meta name="description" content="Sorteo en directo del próximo idioma que estudiar en Duolingo: alemán, chino mandarín, japonés, coreano, ruso, catalán o esperanto.">
+<meta property="og:title" content="Duolingo Language Challenge">
+<meta property="og:description" content="Sorteo en directo del próximo idioma que estudiar en Duolingo.">
+<meta property="og:type" content="website">
+<!-- Rutas relativas con ./ : funcionan igual en la raíz del dominio,
+     en un subdirectorio de GitHub Pages y abriendo el archivo local. -->
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJEdW9saW5nbyBMYW5ndWFnZSBDaGFsbGVuZ2UiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxNDFhM2QiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDUwNjBmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZjNkMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI2YzYzQ1NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjOThhMWMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YzYzQ1NSIgc3Ryb2tlLW9wYWNpdHk9IjAuMzUiIHN0cm9rZS13aWR0aD0iMS40Ij4KICAgIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIwIi8+CiAgICA8ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjcuNSIgcnk9IjIwIi8+CiAgICA8cGF0aCBkPSJNMTMuNCAyNS41aDM3LjJNMTMuNCAzOC41aDM3LjIiLz4KICA8L2c+CiAgPHBhdGggZmlsbD0idXJsKCNnb2xkKSIgZD0iTTMyIDE1LjVsNC42IDEwLjcgMTEuNiAxLjEtOC43IDcuOCAyLjUgMTEuNEwzMiA0MC42bC0xMCA1LjkgMi41LTExLjQtOC43LTcuOCAxMS42LTEuMXoiLz4KPC9zdmc+Cg==" type="image/svg+xml">
+<style>
+/* =========================================================================
+   DUOLINGO LANGUAGE CHALLENGE — styles.css
+   Estética: "International Language Selection Show".
+   Índice:
+     1.  Tokens de diseño
+     2.  Reset y base
+     3.  Fondo ambiental (aurora, globo, focos)
+     4.  Barra superior
+     5.  Escenario y transición entre pantallas
+     6.  Tipografía de la intro
+     7.  Botones (CTA y chips)
+     8.  Tarjetas de idioma y banderas
+     9.  Carrusel del sorteo
+     10. Cuenta atrás
+     11. Revelación del ganador
+     12. Historial
+     13. Capas de efectos (canvas, dimmer)
+     14. Responsive
+     15. Accesibilidad y reduced-motion
+   ========================================================================= */
+
+/* ---------------------------------------------------------------- 1. Tokens */
+:root {
+  /* Paleta: noche de gala + oro de escenario */
+  --ink-900: #04050d;
+  --ink-800: #080b1c;
+  --ink-700: #0e1330;
+  --paper:   #f6f8ff;
+  --muted:   rgba(226, 232, 255, 0.64);
+  --faint:   rgba(226, 232, 255, 0.38);
+
+  --gold:      #f3c455;
+  --gold-soft: #ffe6ad;
+  --gold-deep: #c98a1c;
+  --violet:    #7a5bff;
+  --cyan:      #3ad4ff;
+  --magenta:   #ff4f9d;
+
+  --surface:        rgba(255, 255, 255, 0.055);
+  --surface-strong: rgba(255, 255, 255, 0.10);
+  --line:           rgba(255, 255, 255, 0.12);
+  --line-strong:    rgba(255, 255, 255, 0.22);
+
+  /* Tipografía: sans moderna del sistema (sin dependencias externas) */
+  --font: "Inter", "Manrope", "Poppins", "Montserrat", system-ui, -apple-system,
+          "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Métricas */
+  --radius-sm: 10px;
+  --radius:    18px;
+  --radius-lg: 26px;
+  --gap-card:  clamp(0.75rem, 1.6vw, 1.25rem);
+  --card-w:    clamp(148px, 15vw, 208px);
+
+  /* Curvas */
+  --ease-out:  cubic-bezier(0.22, 0.85, 0.24, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Capas */
+  --z-backdrop: 0;
+  --z-dimmer:   2;
+  --z-content:  10;
+  --z-fx:       40;
+  --z-count:    60;
+}
+
+/* ------------------------------------------------------------ 2. Reset/base */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--paper);
+  background: var(--ink-900);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, ol, figure { margin: 0; }
+ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+svg { display: block; }
+
+::selection { background: var(--gold); color: #1a1204; }
+
+/* --------------------------------------------------------- 3. Fondo ambiental */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-backdrop);
+  overflow: hidden;
+  pointer-events: none;
+  transition: filter 900ms var(--ease-soft), transform 900ms var(--ease-soft);
+}
+
+.backdrop__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #1a1b4d 0%, transparent 60%),
+    radial-gradient(90% 70% at 15% 110%, #0d2b4a 0%, transparent 65%),
+    linear-gradient(180deg, var(--ink-800) 0%, var(--ink-900) 70%);
+}
+
+.backdrop__aurora {
+  position: absolute;
+  width: 58vmax;
+  height: 58vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.38;
+  will-change: transform;
+}
+.backdrop__aurora--gold {
+  background: radial-gradient(circle, rgba(243, 196, 85, 0.55), transparent 62%);
+  top: -22vmax; left: 50%;
+  animation: drift-a 26s var(--ease-soft) infinite alternate;
+}
+.backdrop__aurora--violet {
+  background: radial-gradient(circle, rgba(122, 91, 255, 0.55), transparent 62%);
+  bottom: -26vmax; left: -12vmax;
+  animation: drift-b 32s var(--ease-soft) infinite alternate;
+}
+.backdrop__aurora--cyan {
+  background: radial-gradient(circle, rgba(58, 212, 255, 0.38), transparent 62%);
+  top: 30%; right: -24vmax;
+  animation: drift-c 29s var(--ease-soft) infinite alternate;
+}
+
+@keyframes drift-a { from { transform: translate(-52%, 0) scale(1); } to { transform: translate(-46%, 6vmax) scale(1.12); } }
+@keyframes drift-b { from { transform: translate(0, 0) scale(1.05); }   to { transform: translate(8vmax, -5vmax) scale(0.95); } }
+@keyframes drift-c { from { transform: translate(0, 0) scale(1); }      to { transform: translate(-6vmax, 8vmax) scale(1.1); } }
+
+/* Globo alámbrico + líneas orbitales */
+.backdrop__globe {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: min(78vmin, 780px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: 0.2;
+  overflow: visible;
+}
+.globe__edge { fill: none; stroke: rgba(255, 255, 255, 0.5); stroke-width: 0.7; }
+.globe__line { fill: none; stroke: rgba(255, 255, 255, 0.32); stroke-width: 0.6; }
+.globe { animation: globe-turn 90s linear infinite; transform-origin: center; }
+@keyframes globe-turn { to { transform: rotate(360deg); } }
+
+.orbit { fill: none; stroke: rgba(243, 196, 85, 0.45); stroke-width: 0.7; stroke-dasharray: 3 9; }
+.orbit--a { transform: rotate(-28deg); }
+.orbit--b { transform: rotate(28deg); }
+.orbits { animation: orbit-spin 60s linear infinite; transform-origin: center; }
+@keyframes orbit-spin { to { transform: rotate(-360deg); } }
+
+/* Focos de escenario */
+.backdrop__beam {
+  position: absolute;
+  top: -18vh;
+  width: 46vw;
+  height: 130vh;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.02) 45%, transparent 72%);
+  filter: blur(22px);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0;
+  opacity: 0.55;
+}
+.backdrop__beam--left  { left: -10vw;  animation: sway-left 14s ease-in-out infinite alternate; }
+.backdrop__beam--right { right: -10vw; animation: sway-right 17s ease-in-out infinite alternate; }
+@keyframes sway-left  { from { transform: rotate(-9deg); }  to { transform: rotate(4deg); } }
+@keyframes sway-right { from { transform: rotate(9deg); }   to { transform: rotate(-4deg); } }
+
+.backdrop__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 40%, rgba(2, 3, 10, 0.72) 100%);
+}
+
+/* -------------------------------------------------------- 4. Barra superior */
+.topbar {
+  position: relative;
+  z-index: var(--z-content);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.7rem, 1.6vw, 1.15rem) clamp(0.9rem, 3vw, 2rem);
+  padding-top: max(clamp(0.7rem, 1.6vw, 1.15rem), env(safe-area-inset-top));
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.brand__star { width: 1.15rem; flex: 0 0 auto; color: var(--gold); }
+.brand__star svg { width: 100%; fill: currentColor; filter: drop-shadow(0 0 6px rgba(243, 196, 85, 0.6)); }
+.brand__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.topbar__tools { display: flex; gap: 0.5rem; flex: 0 0 auto; }
+
+/* ---------------------------------------------- 5. Escenario y transiciones */
+.stage {
+  position: relative;
+  z-index: var(--z-content);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.1rem, 3vh, 2.2rem);
+  padding: clamp(0.5rem, 2vw, 1.5rem) clamp(1rem, 4vw, 2.5rem);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(18px) scale(0.985);
+  filter: blur(8px);
+  transition:
+    opacity 520ms var(--ease-soft),
+    transform 620ms var(--ease-out),
+    filter 520ms var(--ease-soft),
+    visibility 0s linear 620ms;
+}
+.screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  filter: none;
+  transition-delay: 0s;
+}
+/* Centrado tolerante al desbordamiento: si el contenido no cabe, se puede
+   hacer scroll sin que se recorte la parte superior. */
+.screen--intro { overflow-y: auto; overscroll-behavior: contain; justify-content: flex-start; }
+.screen--intro > :first-child { margin-top: auto; }
+.screen--intro > :last-child { margin-bottom: auto; }
+
+/* ------------------------------------------------------ 6. Tipografía intro */
+.intro__head { display: flex; flex-direction: column; align-items: center; gap: clamp(0.6rem, 1.4vh, 1rem); }
+
+.title {
+  max-width: 18ch;
+  font-size: clamp(2.1rem, 6.4vw, 5.1rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  background: linear-gradient(178deg, #ffffff 12%, #fff2cf 46%, var(--gold) 82%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 34px rgba(243, 196, 85, 0.22));
+}
+
+.subtitle {
+  font-size: clamp(0.72rem, 1.5vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  padding-left: 0.42em; /* compensa el letter-spacing final */
+}
+
+.tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  color: var(--muted);
+}
+.tagline i { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: 0.85; }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: clamp(0.9rem, 2vh, 1.4rem);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.section-title::before,
+.section-title::after {
+  content: "";
+  height: 1px;
+  width: clamp(24px, 8vw, 90px);
+  background: linear-gradient(90deg, transparent, var(--line-strong));
+}
+.section-title::after { background: linear-gradient(270deg, transparent, var(--line-strong)); }
+
+/* -------------------------------------------------------------- 7. Botones */
+.cta-wrap { position: relative; display: inline-grid; place-items: center; flex: 0 0 auto; }
+
+.cta-halo {
+  position: absolute;
+  width: 118%;
+  height: 190%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(243, 196, 85, 0.45), transparent 62%);
+  filter: blur(24px);
+  animation: halo-breathe 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes halo-breathe {
+  0%, 100% { opacity: 0.5; transform: scale(0.94); }
+  50%      { opacity: 0.9; transform: scale(1.06); }
+}
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  padding: clamp(0.95rem, 1.7vw, 1.25rem) clamp(1.9rem, 4vw, 3.1rem);
+  font-size: clamp(0.82rem, 1.4vw, 1.02rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #21170a;
+  cursor: pointer;
+  background: linear-gradient(140deg, #fff3d2 0%, var(--gold) 46%, var(--gold-deep) 100%);
+  box-shadow:
+    0 14px 34px -12px rgba(243, 196, 85, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -2px 0 rgba(120, 78, 8, 0.28);
+  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-soft), filter 200ms;
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 32%, rgba(255, 255, 255, 0.62) 46%, transparent 60%);
+  transform: translateX(-130%);
+  animation: sheen 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sheen {
+  0%, 62% { transform: translateX(-130%); }
+  86%, 100% { transform: translateX(130%); }
+}
+.cta:hover { transform: translateY(-3px) scale(1.025); box-shadow: 0 22px 46px -14px rgba(243, 196, 85, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.85); }
+.cta:active { transform: translateY(1px) scale(0.97); }
+.cta[disabled] { opacity: 0.55; cursor: default; transform: none; }
+
+.cta--small { padding: 0.85rem 1.7rem; font-size: 0.76rem; letter-spacing: 0.14em; }
+.cta--ghost {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+.cta--ghost::after { display: none; }
+.cta--ghost:hover { background: var(--surface-strong); border-color: var(--gold); box-shadow: none; transform: translateY(-2px); }
+
+/* Chips de la barra superior */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(10, 14, 34, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 200ms, border-color 200ms, background 200ms, transform 200ms;
+}
+.chip:hover { color: var(--paper); border-color: var(--gold); transform: translateY(-1px); }
+.chip__icon { width: 1.05rem; flex: 0 0 auto; }
+.chip__icon svg { width: 100%; fill: currentColor; stroke: currentColor; stroke-linecap: round; }
+.icon-sound-off { display: none; }
+.chip[aria-pressed="false"] .icon-sound-on { display: none; }
+.chip[aria-pressed="false"] .icon-sound-off { display: block; }
+.chip[aria-pressed="false"] { color: var(--faint); }
+
+.linkbtn {
+  border: 0;
+  background: none;
+  padding: 0.3rem 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 180ms;
+}
+.linkbtn:hover { color: var(--gold); }
+
+/* ------------------------------------------------- 8. Tarjetas y banderas */
+.flag {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow:
+    0 10px 22px -12px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.flag svg { width: 100%; height: 100%; }
+
+.flag--wave { animation: flag-wave 5.5s ease-in-out infinite; transform-style: preserve-3d; }
+@keyframes flag-wave {
+  0%, 100% { transform: perspective(900px) rotateY(-7deg) rotateX(1.5deg) skewY(-0.7deg); }
+  50%      { transform: perspective(900px) rotateY(7deg)  rotateX(-1.5deg) skewY(0.7deg); }
+}
+
+.lang-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: clamp(0.7rem, 1.4vw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.028));
+  box-shadow: 0 20px 40px -30px #000;
+  transition: transform 320ms var(--ease-out), border-color 320ms, box-shadow 320ms, opacity 320ms;
+}
+.lang-card__name {
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+.lang-card__native {
+  font-size: clamp(0.72rem, 1vw, 0.85rem);
+  color: var(--faint);
+  letter-spacing: 0.02em;
+}
+
+/* Variante de la rejilla de candidatos */
+.lang-card--grid { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.lang-card--grid:hover {
+  transform: translateY(-6px);
+  border-color: rgba(243, 196, 85, 0.5);
+  box-shadow: 0 28px 50px -32px #000, 0 0 0 1px rgba(243, 196, 85, 0.16);
+}
+
+.candidates { width: 100%; max-width: 1180px; }
+.candidates__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--gap-card);
+}
+
+/* --------------------------------------------------------- 9. Carrusel */
+.screen--draw { gap: clamp(1.5rem, 5vh, 3rem); }
+
+.draw__status {
+  min-height: 1.6em;
+  font-size: clamp(0.78rem, 1.5vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.draw__status.is-in { animation: status-in 520ms var(--ease-out) both; }
+@keyframes status-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(5px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+.draw__hint {
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 255, 0.26);
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  height: clamp(215px, 36vh, 310px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent);
+}
+
+.carousel__track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: flex;
+  gap: var(--gap-card);
+  will-change: transform, filter;
+  transform: translate3d(0, -50%, 0);
+}
+
+.lang-card--carousel {
+  flex: 0 0 auto;
+  width: var(--card-w);
+  opacity: 0.45;
+  transform: scale(0.88);
+}
+.lang-card--carousel.is-center {
+  opacity: 1;
+  transform: scale(1.06);
+  border-color: rgba(243, 196, 85, 0.65);
+  box-shadow: 0 0 0 1px rgba(243, 196, 85, 0.35), 0 24px 60px -26px rgba(243, 196, 85, 0.6);
+}
+
+.carousel__frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--card-w) + 26px);
+  height: calc(100% - 4px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.carousel__beam {
+  position: absolute;
+  inset: -8% -6%;
+  background: linear-gradient(180deg, rgba(243, 196, 85, 0.16), transparent 55%, rgba(243, 196, 85, 0.16));
+  filter: blur(14px);
+}
+.carousel__pointer {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 8px rgba(243, 196, 85, 0.8));
+}
+.carousel__pointer--top    { top: -2px;    border-top: 12px solid var(--gold); }
+.carousel__pointer--bottom { bottom: -2px; border-bottom: 12px solid var(--gold); }
+
+/* ------------------------------------------------------- 10. Cuenta atrás */
+.countdown {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-count);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.countdown__item {
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  text-shadow: 0 0 60px rgba(243, 196, 85, 0.75), 0 0 140px rgba(122, 91, 255, 0.5);
+  animation: count-pop 760ms var(--ease-out) both;
+}
+.countdown__item--number { font-size: clamp(7rem, 26vw, 20rem); }
+.countdown__item--go {
+  font-size: clamp(1.6rem, 7vw, 5rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0 1rem;
+  background: linear-gradient(180deg, #fff, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation-duration: 900ms;
+}
+@keyframes count-pop {
+  0%   { opacity: 0; transform: scale(1.5); filter: blur(18px); }
+  28%  { opacity: 1; transform: scale(1); filter: blur(0); }
+  72%  { opacity: 1; transform: scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: scale(0.82); filter: blur(10px); }
+}
+
+/* --------------------------------------------------- 11. Ganador y salida */
+.screen--result { gap: clamp(0.8rem, 2.2vh, 1.6rem); }
+
+.reveal-lead {
+  font-size: clamp(0.72rem, 1.6vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  padding-left: 0.4em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 600ms var(--ease-soft), transform 600ms var(--ease-out);
+}
+.screen--result.is-active .reveal-lead { opacity: 1; transform: none; }
+
+.winner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.5rem, 1.4vh, 1rem);
+  opacity: 0;
+  transform: scale(0.86) translateY(24px);
+  filter: blur(14px);
+  transition:
+    opacity 700ms var(--ease-soft),
+    transform 900ms var(--ease-out),
+    filter 700ms var(--ease-soft);
+}
+.screen--result.is-revealed .winner { opacity: 1; transform: none; filter: none; }
+
+.winner__flagbox { position: relative; width: clamp(160px, 24vw, 300px); }
+.winner__glow {
+  position: absolute;
+  inset: -32%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--win-glow, rgba(243, 196, 85, 0.55)), transparent 66%);
+  filter: blur(34px);
+  opacity: 0;
+  transition: opacity 900ms var(--ease-soft);
+}
+.screen--result.is-revealed .winner__glow { opacity: 0.95; }
+.winner__flag { position: relative; }
+
+.winner__name {
+  font-size: clamp(2.4rem, 11vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  background: linear-gradient(176deg, #ffffff 20%, #fff0c8 52%, var(--gold) 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 14px 40px rgba(243, 196, 85, 0.3));
+}
+.winner__native {
+  font-size: clamp(1.1rem, 3vw, 1.9rem);
+  font-weight: 600;
+  color: var(--paper);
+  opacity: 0.9;
+}
+.winner__victory {
+  font-size: clamp(0.85rem, 1.9vw, 1.15rem);
+  font-weight: 500;
+  color: var(--gold-soft);
+  letter-spacing: 0.04em;
+}
+
+.outro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 600ms var(--ease-soft), transform 600ms var(--ease-out);
+  pointer-events: none;
+}
+.screen--result.is-complete .outro { opacity: 1; transform: none; pointer-events: auto; }
+.outro__lead { font-size: clamp(0.92rem, 1.9vw, 1.15rem); font-weight: 600; }
+.outro__sub { font-size: clamp(0.78rem, 1.5vw, 0.95rem); color: var(--muted); }
+.outro__actions { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin-top: clamp(0.7rem, 2vh, 1.2rem); }
+
+/* ------------------------------------------------------------ 12. Historial */
+.history {
+  position: relative;
+  z-index: var(--z-content);
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem clamp(0.6rem, 2vh, 1.1rem);
+  padding-bottom: max(clamp(0.6rem, 2vh, 1.1rem), env(safe-area-inset-bottom));
+  transition: opacity 500ms var(--ease-soft);
+}
+body.is-busy .history { opacity: 0.15; pointer-events: none; }
+
+.history__box {
+  width: min(560px, 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(8, 11, 28, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.history__summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--faint);
+  transition: color 200ms;
+}
+.history__summary::-webkit-details-marker { display: none; }
+.history__summary:hover { color: var(--paper); }
+.history__count {
+  min-width: 1.5rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--gold);
+  letter-spacing: 0;
+}
+.history__body { padding: 0 1rem 0.9rem; text-align: center; }
+.history__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+  margin-bottom: 0.7rem;
+  counter-reset: draw;
+}
+.history__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.76rem;
+  animation: chip-in 380ms var(--ease-out) both;
+}
+@keyframes chip-in { from { opacity: 0; transform: translateY(6px) scale(0.94); } to { opacity: 1; transform: none; } }
+.history__item .flag { width: 22px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.history__index { color: var(--faint); font-variant-numeric: tabular-nums; }
+.history__empty { font-size: 0.76rem; color: var(--faint); margin-bottom: 0.7rem; }
+
+/* ------------------------------------------------------ 13. Capas de efecto */
+.fx {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-fx);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dimmer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dimmer);
+  background: radial-gradient(120% 100% at 50% 50%, rgba(2, 3, 10, 0.45), rgba(2, 3, 10, 0.9));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms var(--ease-soft);
+}
+body.is-suspense .dimmer { opacity: 1; }
+body.is-suspense .backdrop { filter: brightness(0.45) saturate(0.8); }
+
+/* ---------------------------------------------------------- 14. Responsive */
+@media (min-width: 760px) {
+  .winner__name { font-size: clamp(4rem, 10vw, 10rem); }
+  .winner__name.is-long { font-size: clamp(3rem, 7vw, 6.6rem); }
+  .screen { gap: clamp(1.4rem, 4vh, 2.6rem); }
+}
+
+@media (min-width: 1100px) {
+  .candidates__grid { grid-template-columns: repeat(7, 1fr); }
+}
+
+@media (max-width: 759px) {
+  :root { --card-w: clamp(132px, 42vw, 170px); }
+  .candidates__grid { grid-template-columns: repeat(2, 1fr); }
+  .brand__text { display: none; }
+  .chip__label { display: none; }
+  .chip { padding: 0.55rem; }
+  .carousel { height: clamp(190px, 32vh, 250px); }
+  .winner__name.is-long { font-size: clamp(1.9rem, 9vw, 3rem); }
+  .draw__hint { display: none; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .candidates { display: none; }
+  .carousel { height: 62vh; }
+}
+
+/* ------------------------------------------- 15. Accesibilidad / movimiento */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 180ms !important;
+  }
+  .cta::after, .cta-halo { display: none; }
+  .flag--wave { animation: none; }
+  /* La animación de la cuenta atrás termina en opacity 0: sin movimiento,
+     los números deben mostrarse igualmente. */
+  .countdown__item { animation: none !important; opacity: 1; }
+  .lang-card--carousel { opacity: 1; transform: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ Fondo ambiental (decorativo) ============ -->
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop__sky"></div>
+  <div class="backdrop__aurora backdrop__aurora--gold"></div>
+  <div class="backdrop__aurora backdrop__aurora--violet"></div>
+  <div class="backdrop__aurora backdrop__aurora--cyan"></div>
+
+  <svg class="backdrop__globe" viewBox="-130 -130 260 260" focusable="false">
+    <g class="globe">
+      <circle class="globe__edge" r="100"></circle>
+      <ellipse class="globe__line" rx="34" ry="100"></ellipse>
+      <ellipse class="globe__line" rx="68" ry="100"></ellipse>
+      <line class="globe__line" x1="-100" y1="0" x2="100" y2="0"></line>
+      <line class="globe__line" x1="-91.6" y1="-40" x2="91.6" y2="-40"></line>
+      <line class="globe__line" x1="-91.6" y1="40" x2="91.6" y2="40"></line>
+      <line class="globe__line" x1="-71.4" y1="-70" x2="71.4" y2="-70"></line>
+      <line class="globe__line" x1="-71.4" y1="70" x2="71.4" y2="70"></line>
+    </g>
+    <g class="orbits">
+      <ellipse class="orbit orbit--a" rx="122" ry="46"></ellipse>
+      <ellipse class="orbit orbit--b" rx="122" ry="46"></ellipse>
+    </g>
+  </svg>
+
+  <div class="backdrop__beam backdrop__beam--left"></div>
+  <div class="backdrop__beam backdrop__beam--right"></div>
+  <div class="backdrop__vignette"></div>
+</div>
+
+<!-- Capa de oscurecimiento para la pausa dramática -->
+<div class="dimmer" id="dimmer" aria-hidden="true"></div>
+
+<!-- ============ Barra superior ============ -->
+<header class="topbar">
+  <p class="brand">
+    <span class="brand__star" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2l2.7 6.3L21.5 9l-5 4.6 1.4 6.9L12 17l-5.9 3.5 1.4-6.9-5-4.6 6.8-.7z"/></svg>
+    </span>
+    <span class="brand__text">International Language Selection Show</span>
+  </p>
+
+  <div class="topbar__tools">
+    <button type="button" id="btn-sound" class="chip" aria-pressed="true">
+      <span class="chip__icon" aria-hidden="true">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7" fill="none" stroke-width="1.8"/><path d="M19 6a8.5 8.5 0 010 12" fill="none" stroke-width="1.8"/></svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4 5m0-5l-4 5" fill="none" stroke-width="1.9"/></svg>
+      </span>
+      <span class="chip__label" id="sound-label">Sonido activado</span>
+    </button>
+
+    <button type="button" id="btn-fullscreen" class="chip">
+      <span class="chip__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke-width="1.9"/></svg>
+      </span>
+      <span class="chip__label" id="fullscreen-label">Pantalla completa</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ Escenario ============ -->
+<main class="stage" id="stage">
+
+  <!-- ---------- INTRO ---------- -->
+  <section class="screen screen--intro is-active" id="screen-intro" aria-label="Pantalla de inicio">
+    <div class="intro__head">
+      <h1 class="title">¿Qué idioma aprenderemos ahora?</h1>
+      <p class="subtitle">Duolingo Language Challenge</p>
+      <p class="tagline"><span>7 idiomas</span><i aria-hidden="true"></i><span>Una elección</span></p>
+    </div>
+
+    <div class="cta-wrap">
+      <span class="cta-halo" aria-hidden="true"></span>
+      <button type="button" class="cta" id="btn-start">Comenzar el sorteo</button>
+    </div>
+
+    <section class="candidates" aria-labelledby="candidates-title">
+      <h2 class="section-title" id="candidates-title"><span>Los candidatos</span></h2>
+      <div class="candidates__grid" id="candidates-grid"></div>
+    </section>
+  </section>
+
+  <!-- ---------- SORTEO ---------- -->
+  <section class="screen screen--draw" id="screen-draw" aria-label="Sorteo en curso">
+    <p class="draw__status" id="draw-status" role="status" aria-live="polite"></p>
+
+    <div class="carousel" id="carousel">
+      <div class="carousel__track" id="carousel-track"></div>
+      <div class="carousel__frame" aria-hidden="true">
+        <span class="carousel__beam"></span>
+        <span class="carousel__pointer carousel__pointer--top"></span>
+        <span class="carousel__pointer carousel__pointer--bottom"></span>
+      </div>
+    </div>
+
+    <p class="draw__hint" aria-hidden="true">Selección aleatoria · 1 de 7 · 14,29 % cada idioma</p>
+  </section>
+
+  <!-- ---------- RESULTADO ---------- -->
+  <section class="screen screen--result" id="screen-result" aria-label="Resultado del sorteo">
+    <p class="reveal-lead">El próximo idioma es…</p>
+
+    <article class="winner" id="winner">
+      <div class="winner__flagbox">
+        <div class="winner__glow" aria-hidden="true"></div>
+        <div class="flag flag--wave winner__flag" id="winner-flag"></div>
+      </div>
+      <h2 class="winner__name" id="winner-name"></h2>
+      <p class="winner__native" id="winner-native"></p>
+      <p class="winner__victory" id="winner-victory"></p>
+    </article>
+
+    <div class="outro" id="outro">
+      <p class="outro__lead">Tu próxima aventura lingüística comienza aquí.</p>
+      <p class="outro__sub">¡Hora de empezar la primera lección!</p>
+      <div class="outro__actions">
+        <button type="button" class="cta cta--small" id="btn-again">Repetir sorteo</button>
+        <button type="button" class="cta cta--small cta--ghost" id="btn-restart">Empezar de nuevo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Historial ============ -->
+<footer class="history" id="history">
+  <details class="history__box" id="history-box">
+    <summary class="history__summary">
+      <span class="history__title">Historial de sorteos</span>
+      <span class="history__count" id="history-count">0</span>
+    </summary>
+    <div class="history__body">
+      <ol class="history__list" id="history-list"></ol>
+      <p class="history__empty" id="history-empty">Todavía no se ha sorteado ningún idioma en esta sesión.</p>
+      <button type="button" class="linkbtn" id="btn-clear-history">Borrar historial</button>
+    </div>
+  </details>
+</footer>
+
+<!-- ============ Capas superpuestas ============ -->
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+<div class="countdown" id="countdown" aria-hidden="true"></div>
+<p class="sr-only" role="status" aria-live="assertive" id="announcer"></p>
+
+<script>
+/* =========================================================================
+   DUOLINGO LANGUAGE CHALLENGE — script.js
+   -------------------------------------------------------------------------
+   Índice:
+     0. Utilidades
+     1. Banderas en SVG (sin emojis: se dibujan a mano)
+     2. Datos de los idiomas
+     3. Aleatoriedad criptográfica sin sesgo
+     4. Motor de sonido (Web Audio API, 100 % sintético)
+     5. Efectos de canvas (polvo ambiental + confeti)
+     6. Referencias del DOM y construcción de tarjetas
+     7. Historial de sorteos
+     8. Máquina de estados del show
+     9. Controles (sonido, pantalla completa, teclado) e inicialización
+   ========================================================================= */
+'use strict';
+
+/* ------------------------------------------------------------ 0. Utilidades */
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const reducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Tiempos del show, en milisegundos. Un único sitio donde ajustarlo todo. */
+const TIMING = {
+  countdownNumber: 780,   // duración de cada número (3, 2, 1)
+  countdownGo:     900,   // duración de "¡Empieza el sorteo!"
+  spin:           8600,   // duración de la animación del carrusel
+  silence:        1000,   // silencio dramático antes de revelar
+  leadIn:         1150,   // "El próximo idioma es…" antes de mostrar la tarjeta
+  outroDelay:      950,   // retardo del bloque final con los botones
+  confetti:       3400,   // duración de la emisión de confeti
+  reducedSpin:    2600    // versión corta para prefers-reduced-motion
+};
+
+const SPIN_LOOPS = 7;     // vueltas completas antes de parar en el ganador
+const STRIP_COPIES = 9;   // copias de la lista en la cinta del carrusel
+
+/* Todos los sitios de proyecto de GitHub Pages de una misma cuenta comparten
+   el origen usuario.github.io y, por tanto, el mismo localStorage. Por eso las
+   claves llevan un prefijo propio de esta aplicación. */
+const STORE_PREFIX = 'duolingo-language-challenge:';
+
+/** Almacenamiento tolerante a fallos (Safari en file:// puede lanzar). */
+const store = {
+  read(key, fallback, session = false) {
+    try {
+      const raw = (session ? sessionStorage : localStorage).getItem(STORE_PREFIX + key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  },
+  write(key, value, session = false) {
+    try {
+      (session ? sessionStorage : localStorage).setItem(STORE_PREFIX + key, JSON.stringify(value));
+    } catch { /* modo privado o file:// restringido: se ignora */ }
+  }
+};
+
+/* ------------------------------------------- 1. Banderas en SVG (dibujadas) */
+/* Las banderas NO usan emojis: se generan como SVG para que se vean idénticas
+   en Chrome, Edge, Firefox y Safari, en cualquier sistema operativo.
+   Todas comparten el mismo lienzo 90 × 60 (proporción 3:2).                  */
+
+const svgFlag = (label, inner) =>
+  `<svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" role="img" ` +
+  `aria-label="Bandera: ${label}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+
+/** Polígono de estrella de cinco puntas. rotation = 0 → punta hacia arriba. */
+function starPoints(cx, cy, outerR, rotationDeg = 0) {
+  const innerR = outerR * 0.382; // proporción clásica de la estrella pentagonal
+  const points = [];
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const angle = (Math.PI / 5) * i - Math.PI / 2 + (rotationDeg * Math.PI) / 180;
+    points.push(`${(cx + r * Math.cos(angle)).toFixed(2)},${(cy + r * Math.sin(angle)).toFixed(2)}`);
+  }
+  return points.join(' ');
+}
+
+/** Barras de un trigrama coreano. '1' = línea continua, '0' = línea partida. */
+function trigramBars(pattern) {
+  const LENGTH = 15, THICK = 2.6, GAP = 2, BREAK = 3.6;
+  const spacing = THICK + GAP;
+  return pattern
+    .split('')
+    .map((bit, i) => {
+      const y = (i - 1) * spacing - THICK / 2;
+      if (bit === '1') {
+        return `<rect x="${-LENGTH / 2}" y="${y}" width="${LENGTH}" height="${THICK}"/>`;
+      }
+      const half = (LENGTH - BREAK) / 2;
+      return (
+        `<rect x="${-LENGTH / 2}" y="${y}" width="${half}" height="${THICK}"/>` +
+        `<rect x="${BREAK / 2}" y="${y}" width="${half}" height="${THICK}"/>`
+      );
+    })
+    .join('');
+}
+
+const FLAGS = {
+  germany: () =>
+    svgFlag('Alemania',
+      '<rect width="90" height="20" fill="#000000"/>' +
+      '<rect y="20" width="90" height="20" fill="#dd0000"/>' +
+      '<rect y="40" width="90" height="20" fill="#ffce00"/>'),
+
+  china: () => {
+    const big = { x: 15, y: 15, r: 9 };
+    const smalls = [
+      { x: 30, y: 6 }, { x: 36, y: 12 }, { x: 36, y: 21 }, { x: 30, y: 27 }
+    ];
+    // Cada estrella pequeña apunta una de sus puntas hacia la estrella grande.
+    const stars = smalls
+      .map(({ x, y }) => {
+        const aim = (Math.atan2(big.y - y, big.x - x) * 180) / Math.PI + 90;
+        return `<polygon points="${starPoints(x, y, 3, aim)}" fill="#ffde00"/>`;
+      })
+      .join('');
+    return svgFlag('China',
+      '<rect width="90" height="60" fill="#ee1c25"/>' +
+      `<polygon points="${starPoints(big.x, big.y, big.r)}" fill="#ffde00"/>` +
+      stars);
+  },
+
+  japan: () =>
+    svgFlag('Japón',
+      '<rect width="90" height="60" fill="#ffffff"/>' +
+      '<circle cx="45" cy="30" r="18" fill="#bc002d"/>'),
+
+  korea: () => {
+    const cx = 45, cy = 30, R = 15;
+    const taegeuk =
+      `<g transform="rotate(-33.69 ${cx} ${cy})">` +
+      `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#0047a0"/>` +
+      `<path d="M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy} ` +
+      `A ${R / 2} ${R / 2} 0 0 1 ${cx} ${cy} ` +
+      `A ${R / 2} ${R / 2} 0 0 0 ${cx - R} ${cy} Z" fill="#cd2e3a"/></g>`;
+    const trigram = (x, y, rot, pattern) =>
+      `<g transform="translate(${x} ${y}) rotate(${rot})" fill="#0a0a0a">${trigramBars(pattern)}</g>`;
+    return svgFlag('Corea del Sur',
+      '<rect width="90" height="60" fill="#ffffff"/>' + taegeuk +
+      trigram(22.5, 15, -56.31, '111') +   // ☰ geon (cielo)
+      trigram(67.5, 15, 56.31, '010') +    // ☵ gam (agua)
+      trigram(22.5, 45, -123.69, '101') +  // ☲ ri (fuego)
+      trigram(67.5, 45, 123.69, '000'));   // ☷ gon (tierra)
+  },
+
+  russia: () =>
+    svgFlag('Rusia',
+      '<rect width="90" height="20" fill="#ffffff"/>' +
+      '<rect y="20" width="90" height="20" fill="#0039a6"/>' +
+      '<rect y="40" width="90" height="20" fill="#d52b1e"/>'),
+
+  catalonia: () => {
+    const stripe = 60 / 9; // la Senyera: 9 franjas, 4 rojas sobre fondo amarillo
+    const red = [1, 3, 5, 7]
+      .map((i) => `<rect y="${(i * stripe).toFixed(3)}" width="90" height="${stripe.toFixed(3)}" fill="#da121a"/>`)
+      .join('');
+    return svgFlag('Senyera (Cataluña)',
+      '<rect width="90" height="60" fill="#fcdd09"/>' + red);
+  },
+
+  esperanto: () =>
+    svgFlag('Esperanto',
+      '<rect width="90" height="60" fill="#00913f"/>' +
+      '<rect width="30" height="30" fill="#ffffff"/>' +
+      `<polygon points="${starPoints(15, 15.5, 10.5)}" fill="#00913f"/>`)
+};
+
+/* ------------------------------------------------- 2. Datos de los idiomas */
+/* Solo los siete cursos elegidos. Ni inglés, ni español, ni francés,
+   ni italiano, ni portugués.                                                 */
+
+const LANGUAGES = [
+  {
+    id: 'german',
+    name: 'Alemán',
+    nativeName: 'Deutsch',
+    tag: 'de',
+    flag: FLAGS.germany,
+    victoryText: "Auf geht's!",
+    glow: 'rgba(255, 206, 0, 0.55)',
+    confetti: ['#ffce00', '#dd0000', '#f6f8ff', '#2b2b2b']
+  },
+  {
+    id: 'chinese',
+    name: 'Chino mandarín',
+    nativeName: '中文',
+    tag: 'zh-Hans',
+    flag: FLAGS.china,
+    victoryText: '出发吧！',
+    glow: 'rgba(238, 28, 37, 0.55)',
+    confetti: ['#ee1c25', '#ffde00', '#fff3c4', '#ff8a3d']
+  },
+  {
+    id: 'japanese',
+    name: 'Japonés',
+    nativeName: '日本語',
+    tag: 'ja',
+    flag: FLAGS.japan,
+    victoryText: '行きましょう！',
+    glow: 'rgba(188, 0, 45, 0.55)',
+    confetti: ['#bc002d', '#ffffff', '#ff9bb5', '#ffd9e2']
+  },
+  {
+    id: 'korean',
+    name: 'Coreano',
+    nativeName: '한국어',
+    tag: 'ko',
+    flag: FLAGS.korea,
+    victoryText: '가자!',
+    glow: 'rgba(0, 71, 160, 0.55)',
+    confetti: ['#cd2e3a', '#0047a0', '#ffffff', '#8fb8ff']
+  },
+  {
+    id: 'russian',
+    name: 'Ruso',
+    nativeName: 'Русский',
+    tag: 'ru',
+    flag: FLAGS.russia,
+    victoryText: 'Поехали!',
+    glow: 'rgba(0, 57, 166, 0.55)',
+    confetti: ['#0039a6', '#d52b1e', '#ffffff', '#7aa6ff']
+  },
+  {
+    id: 'catalan',
+    name: 'Catalán',
+    nativeName: 'Català',
+    tag: 'ca',
+    flag: FLAGS.catalonia,
+    victoryText: 'Som-hi!',
+    glow: 'rgba(252, 221, 9, 0.55)',
+    confetti: ['#fcdd09', '#da121a', '#fff6c2', '#ff7a5c']
+  },
+  {
+    id: 'esperanto',
+    name: 'Esperanto',
+    nativeName: 'Esperanto',
+    tag: 'eo',
+    flag: FLAGS.esperanto,
+    victoryText: 'Ni iru!',
+    glow: 'rgba(0, 145, 63, 0.55)',
+    confetti: ['#00913f', '#ffffff', '#7ee0a2', '#c9f5d8']
+  }
+];
+
+/* ------------------------------------- 3. Aleatoriedad criptográfica limpia */
+/*
+   pickRandomIndex(n) devuelve un entero de [0, n) con probabilidad idéntica
+   para cada valor (1/7 = 14,2857 % en este caso).
+
+   Se usa crypto.getRandomValues() en lugar de Math.random(). Como 2^32 no es
+   múltiplo de 7, hacer `valor % 7` directamente daría un sesgo mínimo a favor
+   de los primeros índices; por eso se aplica muestreo por rechazo: se descarta
+   cualquier valor por encima del mayor múltiplo de n que cabe en 32 bits.
+   El bucle termina con probabilidad 1 (la zona de rechazo es < 0,0000002 %).
+   Math.random() queda solo como último recurso si no existe Web Crypto.
+*/
+function pickRandomIndex(n) {
+  const cryptoObj = window.crypto || window.msCrypto;
+  if (!cryptoObj || typeof cryptoObj.getRandomValues !== 'function') {
+    return Math.floor(Math.random() * n);
+  }
+  const RANGE = 2 ** 32;
+  const limit = Math.floor(RANGE / n) * n;
+  const buffer = new Uint32Array(1);
+  let value;
+  do {
+    cryptoObj.getRandomValues(buffer);
+    value = buffer[0];
+  } while (value >= limit);
+  return value % n;
+}
+
+/* --------------------------------------------- 4. Motor de sonido sintético */
+/* Todo se genera con la Web Audio API: no hay ningún MP3 externo.
+   El AudioContext se crea en el primer clic del usuario, de modo que las
+   políticas de autoplay de los navegadores nunca se incumplen.               */
+
+const Sound = {
+  ctx: null,
+  master: null,
+  enabled: true,
+  roll: null,
+  _noise: null,
+
+  /** Se llama únicamente dentro de un gesto del usuario. */
+  init() {
+    if (this.ctx) { this.resume(); return; }
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    this.ctx = new AudioCtx();
+    this.master = this.ctx.createGain();
+    this.master.gain.value = this.enabled ? 0.85 : 0;
+    this.master.connect(this.ctx.destination);
+  },
+
+  resume() {
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  },
+
+  setEnabled(on) {
+    this.enabled = on;
+    if (!this.master) return;
+    const now = this.ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setTargetAtTime(on ? 0.85 : 0, now, 0.05);
+  },
+
+  get ready() {
+    return Boolean(this.ctx) && this.enabled;
+  },
+
+  /** Buffer de ruido blanco reutilizable (base del redoble y de los clics). */
+  noiseBuffer() {
+    if (this._noise) return this._noise;
+    const length = this.ctx.sampleRate * 2;
+    const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+    this._noise = buffer;
+    return buffer;
+  },
+
+  /** Tono suave con envolvente ADSR sencilla. */
+  tone(freq, duration = 0.35, { type = 'sine', gain = 0.16, delay = 0, glide = 0 } = {}) {
+    if (!this.ready) return;
+    const t0 = this.ctx.currentTime + delay;
+    const osc = this.ctx.createOscillator();
+    const env = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    if (glide) osc.frequency.exponentialRampToValueAtTime(freq * glide, t0 + duration);
+    env.gain.setValueAtTime(0.0001, t0);
+    env.gain.exponentialRampToValueAtTime(gain, t0 + 0.02);
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    osc.connect(env).connect(this.master);
+    osc.start(t0);
+    osc.stop(t0 + duration + 0.05);
+  },
+
+  /** Clic corto: acompaña a cada tarjeta que cruza el centro del carrusel. */
+  tick(intensity = 1) {
+    if (!this.ready) return;
+    const t0 = this.ctx.currentTime;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer();
+    src.playbackRate.value = 1.4;
+    const band = this.ctx.createBiquadFilter();
+    band.type = 'bandpass';
+    band.frequency.value = 2100;
+    band.Q.value = 1.6;
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.09 * intensity, t0);
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
+    src.connect(band).connect(env).connect(this.master);
+    src.start(t0);
+    src.stop(t0 + 0.08);
+  },
+
+  /**
+   * Redoble de tambor: ruido filtrado en banda estrecha modulado por un LFO
+   * de diente de sierra invertido (ataque seco + caída) cuya frecuencia sube
+   * de 15 a 34 golpes por segundo mientras el volumen crece. Un solo par de
+   * nodos, sin cientos de temporizadores.
+   */
+  startRoll(durationMs) {
+    if (!this.ready) return;
+    this.stopRoll(0);
+    const t0 = this.ctx.currentTime;
+    const seconds = durationMs / 1000;
+
+    const source = this.ctx.createBufferSource();
+    source.buffer = this.noiseBuffer();
+    source.loop = true;
+
+    const body = this.ctx.createBiquadFilter();
+    body.type = 'bandpass';
+    body.frequency.setValueAtTime(220, t0);
+    body.frequency.linearRampToValueAtTime(340, t0 + seconds);
+    body.Q.value = 0.9;
+
+    const tremolo = this.ctx.createGain();
+    tremolo.gain.setValueAtTime(0.5, t0);
+
+    const lfo = this.ctx.createOscillator();
+    lfo.type = 'sawtooth';
+    lfo.frequency.setValueAtTime(15, t0);
+    lfo.frequency.exponentialRampToValueAtTime(34, t0 + seconds);
+
+    const depth = this.ctx.createGain();
+    depth.gain.value = -0.5;         // sierra invertida: golpe seco y decaimiento
+    lfo.connect(depth);
+    depth.connect(tremolo.gain);
+
+    const out = this.ctx.createGain();
+    out.gain.setValueAtTime(0.05, t0);
+    out.gain.exponentialRampToValueAtTime(0.42, t0 + seconds * 0.9);
+
+    source.connect(body).connect(tremolo).connect(out).connect(this.master);
+    source.start(t0);
+    lfo.start(t0);
+    this.roll = { source, lfo, out };
+  },
+
+  stopRoll(fadeSeconds = 0.14) {
+    if (!this.roll || !this.ctx) return;
+    const { source, lfo, out } = this.roll;
+    const t0 = this.ctx.currentTime;
+    out.gain.cancelScheduledValues(t0);
+    out.gain.setValueAtTime(Math.max(out.gain.value, 0.0001), t0);
+    out.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.max(fadeSeconds, 0.01));
+    try {
+      source.stop(t0 + fadeSeconds + 0.05);
+      lfo.stop(t0 + fadeSeconds + 0.05);
+    } catch { /* ya detenido */ }
+    this.roll = null;
+  },
+
+  /** Fanfarria breve y cálida para la revelación. Nada estridente. */
+  victory() {
+    if (!this.ready) return;
+    this.tone(65, 1.2, { type: 'sine', gain: 0.22 });                 // impacto grave
+    const chord = [523.25, 659.25, 783.99, 1046.5];                   // Do mayor
+    chord.forEach((freq, i) => {
+      this.tone(freq, 1.5 - i * 0.12, { type: 'triangle', gain: 0.1, delay: i * 0.085 });
+      this.tone(freq * 2, 0.9, { type: 'sine', gain: 0.035, delay: i * 0.085 + 0.02 });
+    });
+    // Brillo tipo platillo, muy filtrado para que no moleste.
+    const t0 = this.ctx.currentTime;
+    const shimmer = this.ctx.createBufferSource();
+    shimmer.buffer = this.noiseBuffer();
+    const hp = this.ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 5200;
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t0);
+    env.gain.exponentialRampToValueAtTime(0.06, t0 + 0.05);
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.6);
+    shimmer.connect(hp).connect(env).connect(this.master);
+    shimmer.start(t0);
+    shimmer.stop(t0 + 1.7);
+  }
+};
+
+/* ---------------------------------------- 5. Canvas: polvo ambiental y confeti */
+
+const FX = {
+  canvas: null,
+  ctx: null,
+  dust: [],
+  confetti: [],
+  emitUntil: 0,
+  emitColors: [],
+  running: false,
+  lastTime: 0,
+
+  init(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.resize();
+    window.addEventListener('resize', () => this.resize());
+    if (!reducedMotion()) {
+      this.seedDust();
+      this.start();
+    }
+  },
+
+  resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.width = window.innerWidth;
+    this.height = window.innerHeight;
+    this.canvas.width = Math.round(this.width * dpr);
+    this.canvas.height = Math.round(this.height * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  },
+
+  seedDust() {
+    const count = window.innerWidth < 720 ? 26 : 46;
+    this.dust = Array.from({ length: count }, () => ({
+      x: Math.random() * this.width,
+      y: Math.random() * this.height,
+      r: 0.6 + Math.random() * 1.4,
+      vy: -(4 + Math.random() * 12),          // px por segundo, hacia arriba
+      vx: (Math.random() - 0.5) * 6,
+      a: 0.05 + Math.random() * 0.16,
+      phase: Math.random() * Math.PI * 2
+    }));
+  },
+
+  start() {
+    if (this.running) return;
+    this.running = true;
+    this.lastTime = performance.now();
+    requestAnimationFrame((t) => this.frame(t));
+  },
+
+  /** Lanza confeti con la paleta de la bandera ganadora. */
+  burst(colors, durationMs = TIMING.confetti) {
+    if (reducedMotion()) return;
+    this.emitColors = colors;
+    this.emitUntil = performance.now() + durationMs * 0.45;
+    this.spawn(90, colors);
+    this.start();
+  },
+
+  spawn(amount, colors) {
+    const cap = window.innerWidth < 720 ? 140 : 260;
+    for (let i = 0; i < amount && this.confetti.length < cap; i++) {
+      const fromLeft = Math.random() < 0.5;
+      const cannonX = fromLeft ? this.width * 0.12 : this.width * 0.88;
+      const angle = (fromLeft ? -Math.PI / 2.6 : -Math.PI + Math.PI / 2.6) + (Math.random() - 0.5) * 0.7;
+      const speed = 520 + Math.random() * 520;
+      this.confetti.push({
+        x: cannonX,
+        y: this.height * (0.86 + Math.random() * 0.1),
+        vx: Math.cos(angle) * speed * (fromLeft ? 1 : -1),
+        vy: Math.sin(angle) * speed,
+        w: 5 + Math.random() * 6,
+        h: 9 + Math.random() * 8,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 9,
+        flutter: Math.random() * Math.PI * 2,
+        color: colors[(Math.random() * colors.length) | 0],
+        life: 0,
+        maxLife: 2.6 + Math.random() * 1.6
+      });
+    }
+  },
+
+  frame(now) {
+    const dt = Math.min((now - this.lastTime) / 1000, 0.05);
+    this.lastTime = now;
+    const ctx = this.ctx;
+    ctx.clearRect(0, 0, this.width, this.height);
+
+    // Polvo ambiental: partículas mínimas que suben muy despacio.
+    for (const p of this.dust) {
+      p.x += (p.vx + Math.sin(now / 2600 + p.phase) * 5) * dt;
+      p.y += p.vy * dt;
+      if (p.y < -10) { p.y = this.height + 10; p.x = Math.random() * this.width; }
+      if (p.x < -10) p.x = this.width + 10;
+      if (p.x > this.width + 10) p.x = -10;
+      ctx.globalAlpha = p.a * (0.6 + 0.4 * Math.sin(now / 1400 + p.phase));
+      ctx.fillStyle = '#ffe6ad';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Emisión escalonada del confeti (evita un pico de trabajo en un frame).
+    if (now < this.emitUntil) this.spawn(6, this.emitColors);
+
+    // Confeti: gravedad, rozamiento y aleteo.
+    for (let i = this.confetti.length - 1; i >= 0; i--) {
+      const c = this.confetti[i];
+      c.life += dt;
+      c.vy += 900 * dt;          // gravedad
+      c.vx *= 1 - 1.15 * dt;     // rozamiento del aire
+      c.vy *= 1 - 0.55 * dt;
+      c.x += c.vx * dt;
+      c.y += c.vy * dt;
+      c.rot += c.vrot * dt;
+      c.flutter += dt * 7;
+
+      if (c.life > c.maxLife || c.y > this.height + 60) {
+        this.confetti.splice(i, 1);
+        continue;
+      }
+      const fade = clamp((c.maxLife - c.life) / 0.8, 0, 1);
+      ctx.globalAlpha = fade;
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rot);
+      ctx.scale(Math.cos(c.flutter) * 0.7 + 0.35, 1);
+      ctx.fillStyle = c.color;
+      ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+      ctx.restore();
+    }
+
+    ctx.globalAlpha = 1;
+
+    if (this.dust.length || this.confetti.length || now < this.emitUntil) {
+      requestAnimationFrame((t) => this.frame(t));
+    } else {
+      this.running = false;
+    }
+  },
+
+  clear() {
+    this.confetti.length = 0;
+    this.emitUntil = 0;
+  }
+};
+
+/* ----------------------------------------- 6. DOM y construcción de tarjetas */
+
+const dom = {
+  body: document.body,
+  screens: {
+    INTRO: $('#screen-intro'),
+    DRAW: $('#screen-draw'),
+    RESULT: $('#screen-result')
+  },
+  grid: $('#candidates-grid'),
+  track: $('#carousel-track'),
+  carousel: $('#carousel'),
+  status: $('#draw-status'),
+  countdown: $('#countdown'),
+  announcer: $('#announcer'),
+  winnerFlag: $('#winner-flag'),
+  winnerName: $('#winner-name'),
+  winnerNative: $('#winner-native'),
+  winnerVictory: $('#winner-victory'),
+  winner: $('#winner'),
+  historyList: $('#history-list'),
+  historyEmpty: $('#history-empty'),
+  historyCount: $('#history-count'),
+  buttons: {
+    start: $('#btn-start'),
+    again: $('#btn-again'),
+    restart: $('#btn-restart'),
+    sound: $('#btn-sound'),
+    fullscreen: $('#btn-fullscreen'),
+    clearHistory: $('#btn-clear-history')
+  },
+  labels: {
+    sound: $('#sound-label'),
+    fullscreen: $('#fullscreen-label')
+  }
+};
+
+/** Tarjeta reutilizada por la rejilla de candidatos y por el carrusel. */
+function createCard(language, variant) {
+  const card = document.createElement('article');
+  card.className = `lang-card lang-card--${variant}`;
+  card.innerHTML =
+    `<div class="flag">${language.flag()}</div>` +
+    `<h3 class="lang-card__name">${language.name}</h3>` +
+    `<p class="lang-card__native" lang="${language.tag}">${language.nativeName}</p>`;
+  return card;
+}
+
+function buildCandidates() {
+  const fragment = document.createDocumentFragment();
+  LANGUAGES.forEach((language) => fragment.appendChild(createCard(language, 'grid')));
+  dom.grid.appendChild(fragment);
+}
+
+/** Cinta larga del carrusel: STRIP_COPIES repeticiones de la lista completa. */
+function buildStrip() {
+  const fragment = document.createDocumentFragment();
+  for (let copy = 0; copy < STRIP_COPIES; copy++) {
+    LANGUAGES.forEach((language) => fragment.appendChild(createCard(language, 'carousel')));
+  }
+  dom.track.appendChild(fragment);
+  dom.track.setAttribute('aria-hidden', 'true'); // el resultado se anuncia aparte
+}
+
+/* -------------------------------------------------------- 7. Historial */
+
+const HISTORY_KEY = 'history';
+let history = store.read(HISTORY_KEY, [], true); // sessionStorage: solo esta sesión
+
+function renderHistory() {
+  dom.historyList.innerHTML = '';
+  dom.historyCount.textContent = String(history.length);
+  dom.historyEmpty.hidden = history.length > 0;
+
+  history.forEach((id, index) => {
+    const language = LANGUAGES.find((l) => l.id === id);
+    if (!language) return;
+    const item = document.createElement('li');
+    item.className = 'history__item';
+    item.innerHTML =
+      `<span class="flag" aria-hidden="true">${language.flag()}</span>` +
+      `<span class="history__index">${index + 1}.</span>` +
+      `<span>${language.name}</span>`;
+    dom.historyList.appendChild(item);
+  });
+}
+
+function addToHistory(language) {
+  history.push(language.id);
+  store.write(HISTORY_KEY, history, true);
+  renderHistory();
+}
+
+function clearHistory() {
+  history = [];
+  store.write(HISTORY_KEY, history, true);
+  renderHistory();
+}
+
+/* ------------------------------------------- 8. Máquina de estados del show */
+/* INTRO → COUNTDOWN → SHUFFLING → SUSPENSE → REVEAL → RESULT
+   Toda la secuencia se orquesta con async/await, sin setTimeout anidados.    */
+
+const STATE = {
+  INTRO: 'INTRO',
+  COUNTDOWN: 'COUNTDOWN',
+  SHUFFLING: 'SHUFFLING',
+  SUSPENSE: 'SUSPENSE',
+  REVEAL: 'REVEAL',
+  RESULT: 'RESULT'
+};
+
+let currentState = STATE.INTRO;
+let isRunning = false;
+
+function setState(next) {
+  currentState = next;
+  dom.body.dataset.state = next;
+}
+
+function showScreen(key) {
+  Object.entries(dom.screens).forEach(([name, section]) => {
+    section.classList.toggle('is-active', name === key);
+  });
+}
+
+function setStatus(text) {
+  dom.status.classList.remove('is-in');
+  void dom.status.offsetWidth; // fuerza el reinicio de la animación
+  dom.status.textContent = text;
+  dom.status.classList.add('is-in');
+}
+
+/* --- Cuenta atrás --------------------------------------------------------- */
+
+const COUNTDOWN_STEPS = [
+  { text: '3', freq: 392.0 },
+  { text: '2', freq: 440.0 },
+  { text: '1', freq: 493.9 },
+  { text: '¡Empieza el sorteo!', freq: 659.3, final: true }
+];
+
+async function runCountdown() {
+  for (const step of COUNTDOWN_STEPS) {
+    const item = document.createElement('span');
+    item.className = `countdown__item countdown__item--${step.final ? 'go' : 'number'}`;
+    item.textContent = step.text;
+    dom.countdown.replaceChildren(item);
+
+    Sound.tone(step.freq, step.final ? 0.5 : 0.28, {
+      type: step.final ? 'triangle' : 'sine',
+      gain: step.final ? 0.2 : 0.14
+    });
+    if (step.final) Sound.tone(step.freq * 1.5, 0.6, { type: 'sine', gain: 0.08, delay: 0.06 });
+
+    await sleep(step.final ? TIMING.countdownGo : TIMING.countdownNumber);
+  }
+  dom.countdown.replaceChildren();
+}
+
+/* --- Animación del carrusel ---------------------------------------------- */
+
+const SPIN_MESSAGES = [
+  { at: 0.00, text: 'Calculando tu próximo destino…' },
+  { at: 0.30, text: '7 idiomas siguen en juego' },
+  { at: 0.62, text: 'La decisión está tomada…' },
+  { at: 0.88, text: 'Ha llegado el momento.' }
+];
+
+/** Rampa suave de salida + larga desaceleración (cola de quinto grado). */
+const SPIN_RAMP = 0.1;
+function spinEasing(t) {
+  const decelerate = 1 - Math.pow(1 - t, 5);
+  if (t >= SPIN_RAMP) return decelerate;
+  const u = t / SPIN_RAMP;
+  return decelerate * u * (2 - u);
+}
+
+let centeredIndex = -1;
+function setCentered(index) {
+  const cards = dom.track.children;
+  if (centeredIndex >= 0 && cards[centeredIndex]) cards[centeredIndex].classList.remove('is-center');
+  if (cards[index]) cards[index].classList.add('is-center');
+  centeredIndex = index;
+}
+
+function resetCarousel() {
+  const cards = dom.track.children;
+  if (centeredIndex >= 0 && cards[centeredIndex]) cards[centeredIndex].classList.remove('is-center');
+  centeredIndex = -1;
+  dom.track.style.filter = '';
+  dom.track.style.transform = 'translate3d(0, -50%, 0)';
+}
+
+/**
+ * El ganador ya está decidido: esta función solo construye el recorrido que
+ * termina exactamente sobre su tarjeta. La animación nunca elige nada.
+ */
+function spinCarousel(winnerIndex) {
+  return new Promise((resolve) => {
+    const cards = dom.track.children;
+    const cardWidth = cards[0].offsetWidth;
+    const step = cards[1].offsetLeft - cards[0].offsetLeft; // ancho + hueco real
+    const centerX = dom.carousel.clientWidth / 2;
+    const endIndex = SPIN_LOOPS * LANGUAGES.length + winnerIndex;
+
+    const startTime = performance.now();
+    let previousPos = 0;
+    let lastTick = 0;
+    let messageIndex = 0;
+    let lastBlur = -1;
+
+    const frame = (now) => {
+      const t = clamp((now - startTime) / TIMING.spin, 0, 1);
+      const pos = spinEasing(t) * endIndex;
+
+      dom.track.style.transform =
+        `translate3d(${(centerX - pos * step - cardWidth / 2).toFixed(2)}px, -50%, 0)`;
+
+      // Desenfoque de movimiento proporcional a la velocidad instantánea.
+      const speed = pos - previousPos;
+      previousPos = pos;
+      const blur = Math.round(clamp(speed * 12, 0, 4.5) * 2) / 2;
+      if (blur !== lastBlur) {
+        dom.track.style.filter = blur > 0.2 ? `blur(${blur}px)` : '';
+        lastBlur = blur;
+      }
+
+      const nearest = Math.round(pos);
+      if (nearest !== centeredIndex) {
+        setCentered(nearest);
+        if (now - lastTick > 45) {
+          Sound.tick(clamp(1.4 - speed, 0.5, 1.4));
+          lastTick = now;
+        }
+      }
+
+      while (messageIndex < SPIN_MESSAGES.length && t >= SPIN_MESSAGES[messageIndex].at) {
+        setStatus(SPIN_MESSAGES[messageIndex].text);
+        messageIndex++;
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        dom.track.style.filter = '';
+        setCentered(endIndex);
+        resolve();
+      }
+    };
+
+    requestAnimationFrame(frame);
+  });
+}
+
+/** Alternativa sin desplazamiento para quien pide movimiento reducido. */
+async function spinReduced(winnerIndex) {
+  const cards = dom.track.children;
+  const cardWidth = cards[0].offsetWidth;
+  const step = cards[1].offsetLeft - cards[0].offsetLeft;
+  const centerX = dom.carousel.clientWidth / 2;
+  const total = LANGUAGES.length + winnerIndex;
+
+  for (let i = 0; i <= total; i++) {
+    dom.track.style.transform =
+      `translate3d(${(centerX - i * step - cardWidth / 2).toFixed(2)}px, -50%, 0)`;
+    setCentered(i);
+    Sound.tick(0.8);
+    if (i === 0) setStatus(SPIN_MESSAGES[0].text);
+    if (i === LANGUAGES.length - 2) setStatus(SPIN_MESSAGES[2].text);
+    await sleep(TIMING.reducedSpin / (total + 1));
+  }
+  setStatus(SPIN_MESSAGES[3].text);
+}
+
+/* --- Revelación ----------------------------------------------------------- */
+
+function renderWinner(language) {
+  dom.winnerFlag.innerHTML = language.flag();
+  dom.winnerName.textContent = language.name;
+  dom.winnerName.classList.toggle('is-long', language.name.length > 9);
+  dom.winnerNative.textContent = language.nativeName;
+  dom.winnerNative.setAttribute('lang', language.tag);
+  dom.winnerVictory.textContent = language.victoryText;
+  dom.winnerVictory.setAttribute('lang', language.tag);
+  dom.winner.style.setProperty('--win-glow', language.glow);
+}
+
+function resetResultScreen() {
+  dom.screens.RESULT.classList.remove('is-revealed', 'is-complete');
+}
+
+/* --- Secuencia completa --------------------------------------------------- */
+
+async function runShow() {
+  if (isRunning) return;
+  isRunning = true;
+  dom.body.classList.add('is-busy');
+  dom.buttons.start.disabled = true;
+  FX.clear();
+  resetResultScreen();
+  resetCarousel();
+
+  // 1. Sonido: se despierta dentro del gesto del usuario.
+  Sound.init();
+  Sound.resume();
+
+  // 2. Cuenta atrás.
+  setState(STATE.COUNTDOWN);
+  showScreen('DRAW');
+  setStatus('Preparando el sorteo…');
+  await runCountdown();
+
+  // 3. El ganador se decide AQUÍ, con crypto y probabilidad exacta 1/7.
+  const winnerIndex = pickRandomIndex(LANGUAGES.length);
+  const winner = LANGUAGES[winnerIndex];
+
+  // 4. Barajado: la animación se limita a terminar sobre el ganador.
+  setState(STATE.SHUFFLING);
+  if (reducedMotion()) {
+    Sound.startRoll(TIMING.reducedSpin);
+    await spinReduced(winnerIndex);
+  } else {
+    Sound.startRoll(TIMING.spin);
+    await spinCarousel(winnerIndex);
+  }
+
+  // 5. Suspense: silencio, oscurecimiento y pausa dramática.
+  setState(STATE.SUSPENSE);
+  Sound.stopRoll();
+  dom.body.classList.add('is-suspense');
+  await sleep(TIMING.silence);
+
+  // 6. Revelación.
+  setState(STATE.REVEAL);
+  renderWinner(winner);
+  showScreen('RESULT');
+  await sleep(TIMING.leadIn);
+
+  // Las luces vuelven justo en el instante de la revelación.
+  dom.body.classList.remove('is-suspense');
+  dom.screens.RESULT.classList.add('is-revealed');
+  Sound.victory();
+  FX.burst(winner.confetti);
+  dom.announcer.textContent = `El próximo idioma es ${winner.name}, ${winner.nativeName}.`;
+  await sleep(TIMING.outroDelay);
+
+  // 7. Resultado listo: historial y controles.
+  setState(STATE.RESULT);
+  dom.screens.RESULT.classList.add('is-complete');
+  addToHistory(winner);
+  dom.body.classList.remove('is-busy');
+  dom.buttons.start.disabled = false;
+  isRunning = false;
+  dom.buttons.again.focus({ preventScroll: true });
+}
+
+function backToIntro() {
+  if (isRunning) return;
+  FX.clear();
+  resetResultScreen();
+  resetCarousel();
+  dom.body.classList.remove('is-suspense');
+  setState(STATE.INTRO);
+  showScreen('INTRO');
+  dom.buttons.start.focus({ preventScroll: true });
+}
+
+/* ------------------------------------- 9. Controles e inicialización general */
+
+const SOUND_KEY = 'sound';
+
+function applySoundPreference(on) {
+  Sound.setEnabled(on);
+  dom.buttons.sound.setAttribute('aria-pressed', String(on));
+  dom.labels.sound.textContent = on ? 'Sonido activado' : 'Sonido desactivado';
+  store.write(SOUND_KEY, on);
+}
+
+function isFullscreen() {
+  return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+function toggleFullscreen() {
+  const root = document.documentElement;
+  if (!isFullscreen()) {
+    const request = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (request) request.call(root).catch(() => { /* el navegador puede denegarlo */ });
+  } else {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (exit) exit.call(document);
+  }
+}
+
+function syncFullscreenLabel() {
+  dom.labels.fullscreen.textContent = isFullscreen() ? 'Salir de pantalla completa' : 'Pantalla completa';
+}
+
+function init() {
+  buildCandidates();
+  buildStrip();
+  renderHistory();
+  FX.init($('#fx'));
+  setState(STATE.INTRO);
+
+  Sound.enabled = store.read(SOUND_KEY, true);
+  dom.buttons.sound.setAttribute('aria-pressed', String(Sound.enabled));
+  dom.labels.sound.textContent = Sound.enabled ? 'Sonido activado' : 'Sonido desactivado';
+
+  dom.buttons.start.addEventListener('click', runShow);
+  dom.buttons.again.addEventListener('click', runShow);
+  dom.buttons.restart.addEventListener('click', backToIntro);
+  dom.buttons.clearHistory.addEventListener('click', clearHistory);
+
+  dom.buttons.sound.addEventListener('click', () => {
+    Sound.init();              // primer gesto válido para crear el AudioContext
+    applySoundPreference(!Sound.enabled);
+  });
+
+  dom.buttons.fullscreen.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', syncFullscreenLabel);
+  document.addEventListener('webkitfullscreenchange', syncFullscreenLabel);
+
+  // Atajos para el modo presentación.
+  document.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const key = event.key.toLowerCase();
+    if (key === 'f') { event.preventDefault(); toggleFullscreen(); }
+    if (key === 'm') { Sound.init(); applySoundPreference(!Sound.enabled); }
+  });
+
+  // Si cambia el tamaño con el resultado en pantalla, recolocamos la cinta.
+  window.addEventListener('resize', () => {
+    if (!isRunning) resetCarousel();
+  });
+}
+
+/* Arranque: funciona tanto si el script se ejecuta durante el análisis del
+   documento como si se carga más tarde (defer, async o inyectado). */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init, { once: true });
+} else {
+  init();
+}
+
+</script>
+</body>
+</html>
